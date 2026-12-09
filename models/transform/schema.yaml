@@ -17,6 +17,14 @@ models:
         description: "Data i godzina ostatniej modyfikacji rekordu."
         data_tests:
           - not_null
+      - name: rls_region
+        description: "Region bezpieczeństwa na poziomie wiersza (EMEA, APAC, AMERICAS)."
+        data_tests:
+          - not_null
+      - name: rls_role
+        description: "Rola uprawniona do odczytu rekordu w ramach RLS."
+        data_tests:
+          - not_null
 
   - name: trf_game_editions_scd1
     description: "Ostatnia wersja każdego wydania gry na konsolę (SCD typu 1)."
@@ -40,6 +48,14 @@ models:
           - not_null
       - name: updated_at
         description: "Data i godzina ostatniej modyfikacji rekordu."
+        data_tests:
+          - not_null
+      - name: rls_region
+        description: "Region bezpieczeństwa na poziomie wiersza (EMEA, APAC, AMERICAS)."
+        data_tests:
+          - not_null
+      - name: rls_role
+        description: "Rola uprawniona do odczytu rekordu w ramach RLS."
         data_tests:
           - not_null
 
@@ -67,6 +83,14 @@ models:
         description: "Data początku obowiązywania wersji."
         data_tests:
           - not_null
+      - name: rls_region
+        description: "Region bezpieczeństwa na poziomie wiersza (EMEA, APAC, AMERICAS)."
+        data_tests:
+          - not_null
+      - name: rls_role
+        description: "Rola uprawniona do odczytu rekordu w ramach RLS."
+        data_tests:
+          - not_null
 
   - name: trf_game_editions_scd2_uf
     description: "Historia zmian wydań gier rozszerzona o dzienny zakres dat (SCD2 UF)."
@@ -77,5 +101,13 @@ models:
           - not_null
       - name: reference_date
         description: "Dzień obowiązywania danej wersji wydania gry."
+        data_tests:
+          - not_null
+      - name: rls_region
+        description: "Region bezpieczeństwa na poziomie wiersza (EMEA, APAC, AMERICAS)."
+        data_tests:
+          - not_null
+      - name: rls_role
+        description: "Rola uprawniona do odczytu rekordu w ramach RLS."
         data_tests:
           - not_null
