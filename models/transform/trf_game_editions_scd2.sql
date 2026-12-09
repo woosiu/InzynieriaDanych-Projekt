@@ -6,9 +6,14 @@
 
 with base as (
 
-    select *,
-        CAST(DATE(updated_at) AS DATE) as reference_date
-    from {{ source("landing", "game_editions") }}
+    select
+        ge.*,
+        g.rls_region,
+        g.rls_role,
+        CAST(DATE(ge.updated_at) AS DATE) as reference_date
+    from {{ source("landing", "game_editions") }} ge
+    left join {{ ref('trf_games_scd1') }} g
+        on ge.game_id = g.game_id
 
 ),
 
@@ -28,6 +33,8 @@ version_bounds as (
         platform_id,
         price,
         stock_quantity,
+        rls_region,
+        rls_role,
         reference_date,
         reference_date as valid_from,
         lead(reference_date) over (partition by edition_id order by reference_date) - 1 as valid_to
@@ -42,6 +49,8 @@ select
     platform_id,
     price,
     stock_quantity,
+    rls_region,
+    rls_role,
     valid_from,
     valid_to,
     case when valid_to is null then true else false end as is_active
