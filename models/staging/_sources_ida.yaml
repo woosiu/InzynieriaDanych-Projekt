@@ -1,0 +1,19 @@
+sources:
+  - name: landing
+    database: id-projekt-515914
+    schema: landing
+    tables:
+      - name: publishers
+        identifier: publishers
+      - name: platforms
+        identifier: platforms
+      - name: customers
+        identifier: customers
+      - name: games
+        identifier: games
+      - name: game_editions
+        identifier: game_editions
+      - name: orders
+        identifier: orders
+      - name: order_items
+        identifier: order_items
