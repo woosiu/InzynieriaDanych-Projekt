@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: trf_games_scd1
+    description: "Ostatnia wersja każdej gry (SCD typu 1)."
+    columns:
+      - name: game_id
+        description: "Klucz biznesowy gry."
+        data_tests:
+          - unique
+          - not_null
+      - name: title
+        description: "Tytuł gry."
+        data_tests:
+          - not_null
+      - name: updated_at
+        description: "Data i godzina ostatniej modyfikacji rekordu."
+        data_tests:
+          - not_null
+
+  - name: trf_game_editions_scd1
+    description: "Ostatnia wersja każdego wydania gry na konsolę (SCD typu 1)."
+    columns:
+      - name: edition_id
+        description: "Klucz biznesowy wydania gry."
+        data_tests:
+          - unique
+          - not_null
+      - name: game_id
+        description: "Klucz obcy do modelu trf_games_scd1."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('trf_games_scd1')
+                field: game_id
+      - name: price
+        description: "Aktualna cena wydania."
+        data_tests:
+          - not_null
+      - name: updated_at
+        description: "Data i godzina ostatniej modyfikacji rekordu."
+        data_tests:
+          - not_null
+
+  - name: trf_game_editions_scd2
+    description: "Historia zmian wydań gier (SCD typu 2)."
+    columns:
+      - name: game_edition_sk
+        description: "Klucz zastępczy (surrogate key) wersji wydania gry."
+        data_tests:
+          - unique
+          - not_null
+      - name: edition_id
+        description: "Klucz biznesowy wydania gry (może powtarzać się w kolejnych wersjach)."
+        data_tests:
+          - not_null
+      - name: game_id
+        description: "Klucz obcy do modelu trf_games_scd1."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('trf_games_scd1')
+                field: game_id
+      - name: valid_from
+        description: "Data początku obowiązywania wersji."
+        data_tests:
+          - not_null
+
+  - name: trf_game_editions_scd2_uf
+    description: "Historia zmian wydań gier rozszerzona o dzienny zakres dat (SCD2 UF)."
+    columns:
+      - name: edition_id
+        description: "Klucz biznesowy wydania gry."
+        data_tests:
+          - not_null
+      - name: reference_date
+        description: "Dzień obowiązywania danej wersji wydania gry."
+        data_tests:
+          - not_null
